@@ -1,5 +1,12 @@
 <html>
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@media (max-width: 700px) {
+  body { -webkit-text-size-adjust: 100%; }
+  img { max-width: 100%; height: auto; }
+}
+</style>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta http-equiv="Expires" content="Tue, 20 Aug 1996 14:25:27 GMT">
 <meta http-equiv="Pragma" content="no-cache">
@@ -52,5 +59,25 @@
 
 
 
+
+
+<script>
+(function () {
+  function fitMap() {
+    var img = document.querySelector('img[usemap="#square"]');
+    var map = document.querySelector('map[name="square"]');
+    if (!img || !map || !img.naturalWidth) return;
+    var scale = img.clientWidth / img.naturalWidth;
+    map.querySelectorAll('area').forEach(function (a) {
+      if (!a.getAttribute('data-orig')) a.setAttribute('data-orig', a.getAttribute('coords'));
+      a.setAttribute('coords', a.getAttribute('data-orig').split(',').map(function (n) {
+        return Math.round(parseInt(n, 10) * scale);
+      }).join(','));
+    });
+  }
+  window.addEventListener('load', fitMap);
+  window.addEventListener('resize', fitMap);
+})();
+</script>
 
 </body></html>
